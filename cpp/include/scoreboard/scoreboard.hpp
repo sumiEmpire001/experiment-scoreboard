@@ -1,10 +1,12 @@
 #pragma once
+#include <algorithm>
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
 #include <map>
 #include <stdexcept>
 #include <string>
+#include <utility>
 #include <vector>
 
 namespace scoreboard {
@@ -14,7 +16,6 @@ inline std::uint64_t checked_add(std::uint64_t a, std::uint64_t b) {
   if (b > UINT64_MAX - a) throw std::overflow_error("count overflow");
   return a + b;
 }
-inline std::vector<Result> summarize(const std::vector<Result>& input) { return input; }
 inline std::vector<Result> summarize(const std::vector<std::pair<std::string, Counts> >& groups) {
   if (groups.size() > 128) throw std::invalid_argument("too many variants");
   std::vector<Result> out;
